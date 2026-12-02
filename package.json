@@ -1,0 +1,32 @@
+{
+  "name": "daedanwi-venue-matching",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @venue/shared build && concurrently -n server,client -c cyan,magenta \"pnpm --filter @venue/server dev\" \"pnpm --filter @venue/client dev\"",
+    "build": "pnpm --filter @venue/shared build && pnpm --filter @venue/server build && pnpm --filter @venue/client build",
+    "start": "node server/dist/index.js",
+    "typecheck": "pnpm --filter @venue/shared build && pnpm -r exec tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "db:seed": "pnpm --filter @venue/shared build && pnpm --filter @venue/server db:seed",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.20.7",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.7"
+  }
+}

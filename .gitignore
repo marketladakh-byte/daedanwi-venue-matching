@@ -1,0 +1,39 @@
+# Dependencies & build outputs
+node_modules/
+**/dist/
+*.tsbuildinfo
+coverage/
+
+# Runtime SQLite DB & RBAC-protected uploads
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+.env.*.local
+
+# Test & Playwright artifacts
+playwright-report/
+test-results/
+e2e/test-results/
+blob-report/
+
+# Agent / workspace metadata & $HOME dotfiles (/home/antigravity is $HOME)
+.agents/
+.gemini/
+.android/
+.config/
+.gradle/
+.local/
+.npm/
+.cache/
+.pnpm-store/
+.ssh/
+.bashrc
+.bash_logout
+.bash_history
+.profile
+.gitconfig
+.lesshst
+.viminfo
